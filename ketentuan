@@ -1,0 +1,123 @@
+# Playlist Layanan Streaming Musik
+
+Tugas Besar Mata Kuliah **Struktur Data (IF-49-02)** — Topik 6
+
+- **CLO 03-4:** Mampu menerapkan prinsip-prinsip algoritma dalam menyelesaikan masalah di bidang informatika.
+- **Sub-CLO 03-4-1:** Mahasiswa mampu mendefinisikan, mendesain, dan mengimplementasikan struktur data linier dan non-linier dalam bentuk program.
+
+## Deskripsi Singkat
+
+Aplikasi konsol berbahasa C++ untuk mengelola playlist layanan streaming musik dengan relasi **many-to-many (N to M)**. Satu pengguna dapat menyimpan banyak lagu ke playlist-nya, dan satu lagu dapat disimpan oleh banyak pengguna.
+
+Proyek ini menggunakan dua struktur data utama:
+- **Multi Linked-List — Model MLL-01 (N to M versi 1):** List relasi (vertikal) menjadi bagian dari elemen *parent* dan menunjuk ke elemen pada list *child*.
+- **Binary Search Tree (BST):** Menggunakan model standar perkuliahan (maksimal dua *child* per node: `left` dan `right`) sebagai katalog lagu dengan *key* `ID lagu` beserta jumlah pemutaran.
+
+## Struktur Data & Rencana Operasi List
+
+| Komponen | Struktur | Entitas | Atribut / Keterangan | Metode Insert *(contoh, bisa ditukar)* |
+| :--- | :--- | :--- | :--- | :--- |
+| Parent | MLL-01 | Pengguna | `username`, `nama`, `tipe_akun`, pointer `firstRelasi` | `insertFirst` |
+| Child | MLL-01 | Lagu | `id`, `judul`, `penyanyi`, `genre`, `durasi` | `insertLast` |
+| Relasi | MLL-01 | Playlist Item | List relasi vertikal di dalam *parent*, menunjuk ke node `Lagu` | `insertFirst` |
+| Katalog | BST | Lagu | *Key*: `id` lagu, menyimpan `jumlah_diputar`, pointer `left` & `right` | Standar BST |
+
+> **Catatan:** Aturan 3 list mewajibkan metode *insert* berbeda antar-list (**2 `insertFirst` + 1 `insertLast`**, atau sebaliknya). Metode hapus (`deleteFirst`/`deleteLast`) menyesuaikan kebutuhan fitur.
+
+```text
+MLL-01 (List Parent horizontal -> List Relasi vertikal -> List Child horizontal)
+firstParent -> [User 1] -----> [User 2] -----> [User 3] -> NULL
+                  |               |               |
+                  v               v               v
+              [Relasi] -+     [Relasi] -+        NULL
+                  |     |               |
+                  v     |               |
+              [Relasi] -|--+            |
+                        v  |            v
+firstChild  -> [Lagu 1] -> [Lagu 2] -> [Lagu 3] -> NULL
+
+BST Katalog Lagu (key: ID lagu | info: jumlah diputar)
+        [ID: 20]
+        /      \
+   [ID: 10]  [ID: 30]
+```
+
+## Checklist Fungsionalitas
+
+### 1. Umum — Multi Linked-List (MLL)
+- [ ] Menambah elemen *parent*, *child*, dan relasi *(metode insert berbeda antar-list)*
+- [ ] Menghapus elemen *parent* beserta seluruh relasinya
+- [ ] Menghapus elemen *child* beserta seluruh relasinya
+- [ ] Menghapus relasi tertentu antara *parent* dan *child*
+- [ ] Mencari elemen *parent*, *child*, dan mengecek apakah dua elemen saling berelasi
+- [ ] Menampilkan seluruh *parent* beserta *child*-nya
+- [ ] Menampilkan seluruh *child* beserta *parent*-nya
+- [ ] Menghitung jumlah *child* dari *parent* tertentu dan jumlah *parent* dari *child* tertentu
+
+### 2. Umum — Binary Search Tree (BST)
+- [ ] *Insert* node berdasarkan `ID lagu`
+- [ ] Mencari node berdasarkan `ID lagu`
+- [ ] Menghapus node (kasus daun, satu anak, dan dua anak)
+- [ ] Traversal: *in-order*, *pre-order*, dan *post-order*
+- [ ] Menampilkan nilai minimum, maksimum, tinggi pohon, dan jumlah node
+
+### 3. Khusus — Topik 6
+- [ ] Memutar lagu (menambah `jumlah_diputar` di BST)
+- [ ] Menampilkan lagu yang paling banyak disimpan pengguna
+- [ ] Rekomendasi sederhana: menampilkan lagu bergenre sama dengan lagu terbanyak di playlist pengguna yang belum ia simpan
+- [ ] Menampilkan total durasi playlist seorang pengguna
+
+### 4. Saran / Opsional (Eksplorasi)
+*(Bebas ditambah fitur lain selama fungsionalitas umum dan khusus tidak dikurangi.)*
+- [ ] Mode acak (*shuffle*) saat memutar playlist
+- [ ] Daftar 5 lagu *trending* berdasarkan jumlah diputar
+- [ ] Menampilkan lagu yang sama-sama disimpan oleh dua pengguna
+
+## Aturan & Batasan Teknis
+
+- **Bahasa & ADT:** C++ dengan file terpisah — satu `main` program ditambah file *header* (`.h`) dan implementasi (`.cpp`).
+- **ADT Dasar List:** Dilarang memodifikasi struktur ADT dasar dari perkuliahan (mis. menambah `last` pada Singly Linked List atau menghapus `last` dari Doubly Linked List).
+- **Modifikasi Elemen Pointer:** Elemen list diperbolehkan ditambah *pointer* untuk mengarah ke List Child atau List Relasi sesuai model MLL-01.
+- **Kontrol Perulangan:** Dilarang menggunakan `break` atau `return` di dalam *loop*.
+- **Subprogram:** Semua fungsi/prosedur wajib berparameter (tanpa variabel global) dan dilengkapi spesifikasi `I.S.` (*Initial State*) serta `F.S.` (*Final State*).
+- **Library:** Hanya diperbolehkan library standar untuk **I/O**, **string**, **boolean**, dan **random number generation**. *(Konsultasikan terlebih dahulu ke dosen pengampu jika UI memerlukan library tambahan.)*
+- **IDE:** Code::Blocks, VS Code, EditText, atau *native text editor* lainnya.
+- **Orisinalitas:** Program merupakan hasil karya orisinal kelompok — bukan plagiat, mencontek, ataupun hasil dari LLM.
+
+## Info Evaluasi & Pengerjaan
+
+- **Ukuran Kelompok:** 2–3 mahasiswa (ditentukan oleh dosen kelas).
+- **Penilaian:** Presentasi dan *Coding on the Spot* (COTS) pada **pekan ke-15 s.d. 17**.
+- **Pengumpulan:** Format dan daftar file yang dikumpulkan menunggu pengumuman terpisah dari dosen.
+- **Komunikasi:** Pertanyaan dapat diajukan ke dosen pengampu atau asisten dosen di sesi perkuliahan / grup Telegram. Anggota yang tidak berkontribusi wajib dilaporkan.
+
+## Struktur File
+
+*(File MLL dapat tetap digabung seperti di bawah atau dipisah per list menyesuaikan konvensi praktikum.)*
+
+```text
+.
+├── mll.h          # Deklarasi ADT MLL-01 (Parent, Child, Relasi) & spesifikasi I.S./F.S.
+├── mll.cpp        # Implementasi ADT MLL-01
+├── bst.h          # Deklarasi ADT BST katalog lagu & spesifikasi I.S./F.S.
+├── bst.cpp        # Implementasi ADT BST
+├── main.cpp       # Program utama dan menu interaktif
+└── README.md
+```
+
+## Cara Compile & Jalankan
+
+```bash
+g++ main.cpp mll.cpp bst.cpp -o streaming_app
+./streaming_app
+```
+
+*(Untuk Windows, jalankan dengan `streaming_app.exe`.)*
+
+## Anggota Kelompok
+
+| Nama | NIM | Pembagian Tugas |
+| :--- | :--- | :--- |
+| [Nama 1] | [NIM] | ADT MLL-01 |
+| [Nama 2] | [NIM] | ADT BST |
+| [Nama 3] *(opsional)* | [NIM] | Integrasi, fitur khusus, & menu |
