@@ -16,7 +16,7 @@ Proyek mata kuliah Struktur Data yang mengimplementasikan simulasi manajemen _pl
 
 ```text
 tubes_strukdat_f/
-├── /assets      # Penyimpanan berkas/asset yang dibutuhkan
+├── /assets         # Penyimpanan berkas/asset yang dibutuhkan
 ├── .gitignore      # Konfigurasi file Git
 ├── README.md       # Dokumentasi proyek dan panduan penggunaan
 ├── ketentuan       # Dokumen spesifikasi dan batasan teknis tugas besar
