@@ -16,7 +16,8 @@ Proyek mata kuliah Struktur Data yang mengimplementasikan simulasi manajemen _pl
 
 ```text
 tubes_strukdat_f/
-├── .gitignore      # Konfigurasi berkas Git
+├── /assets      # Penyimpanan berkas/asset yang dibutuhkan
+├── .gitignore      # Konfigurasi file Git
 ├── README.md       # Dokumentasi proyek dan panduan penggunaan
 ├── ketentuan       # Dokumen spesifikasi dan batasan teknis tugas besar
 ├── bst.h           # Header ADT Binary Search Tree (deklarasi struct & primitif katalog lagu)
@@ -36,7 +37,7 @@ Sistem ini memanfaatkan dua struktur data yang saling tersinkronisasi melalui id
 
 Digunakan untuk merepresentasikan hubungan _many-to-many_ di mana satu pengguna dapat menyimpan banyak lagu ke dalam _playlist_-nya, dan satu lagu dapat disimpan oleh banyak pengguna.
 
-![Gambaran MLL-01](https://lms.telkomuniversity.ac.id/pluginfile.php/625546/mod_label/intro/Picture2%20%281%29.png)
+![Gambaran MLL-01](./assets/model-MLL.png)
 
 ```text
 MLL-01 (List Parent horizontal -> List Relasi vertikal -> List Child horizontal)
@@ -109,7 +110,7 @@ Pastikan kompiler **G++ (MinGW / GCC)** sudah terpasang pada sistem Anda. Buka t
 
 ### 1. Kompilasi Program
 
-Gabungkan seluruh berkas sumber (`.cpp`) menjadi satu berkas _executable_:
+Gabungkan seluruh file sumber (`.cpp`) menjadi satu file _executable_:
 
 ```bash
 g++ main.cpp mll.cpp bst.cpp -o streaming_app
